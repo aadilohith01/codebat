@@ -1,5 +1,5 @@
 {
-  "idSeq": 124,
+  "idSeq": 125,
   "users": [
     {
       "id": "u-instructor",
@@ -462,139 +462,37 @@
   ],
   "submissions": [
     {
-      "id": "sub-114",
+      "id": "sub-125",
       "userId": "u-instructor",
-      "problemId": "p-climb-stairs",
-      "code": "import java.util.*;\n\npublic class Solution {\n    public static int climbStairs(int n) {\n        if (n <= 0) return 0;\n        if (n == 1) return 1;\n        if (n == 2) return 2;\n\n        int previous = 1;\n        int current = 2;\n\n        for (int i = 3; i <= n; i++) {\n            int next = previous + current;\n            previous = current;\n            current = next;\n        }\n\n        return current;\n    }\n}\n",
-      "status": "PASSED",
-      "passedCount": 4,
-      "totalCount": 4,
-      "executionMs": 1240,
-      "compilerOutput": "",
-      "results": [
-        {
-          "testId": "tc-1",
-          "label": "n = 3",
-          "hidden": false,
-          "passed": true,
-          "expected": "3",
-          "actual": "3",
-          "durationMs": 2
-        },
-        {
-          "testId": "tc-2",
-          "label": "n = 5",
-          "hidden": false,
-          "passed": true,
-          "expected": "8",
-          "actual": "8",
-          "durationMs": 1
-        },
-        {
-          "testId": "tc-3",
-          "label": "n = 1",
-          "hidden": true,
-          "passed": true,
-          "expected": "Passed",
-          "actual": "Passed",
-          "durationMs": 1
-        },
-        {
-          "testId": "tc-4",
-          "label": "n = 10",
-          "hidden": true,
-          "passed": true,
-          "expected": "Passed",
-          "actual": "Passed",
-          "durationMs": 1
-        }
-      ],
-      "aiFeedback": null,
-      "createdAt": "2026-12-18T10:04:18.399610700Z"
-    },
-    {
-      "id": "sub-113",
-      "userId": "u-instructor",
-      "problemId": "p-climb-stairs",
-      "code": "import java.util.*;\n\npublic class Solution {\n    public static int climbStairs(int n) {\n        if (n <= 0) return 0;\n        if (n == 1) return 1;\n        if (n == 2) return 2;\n\n        int previous = 1;\n        int current = 2;\n\n        for (int i = 3; i <= n; i++) {\n            int next = previous + current;\n            previous = current;\n            current = next;\n        }\n\n        return current;\n    }\n}\n",
-      "status": "PASSED",
-      "passedCount": 4,
-      "totalCount": 4,
-      "executionMs": 1388,
-      "compilerOutput": "",
-      "results": [
-        {
-          "testId": "tc-1",
-          "label": "n = 3",
-          "hidden": false,
-          "passed": true,
-          "expected": "3",
-          "actual": "3",
-          "durationMs": 3
-        },
-        {
-          "testId": "tc-2",
-          "label": "n = 5",
-          "hidden": false,
-          "passed": true,
-          "expected": "8",
-          "actual": "8",
-          "durationMs": 1
-        },
-        {
-          "testId": "tc-3",
-          "label": "n = 1",
-          "hidden": true,
-          "passed": true,
-          "expected": "Passed",
-          "actual": "Passed",
-          "durationMs": 1
-        },
-        {
-          "testId": "tc-4",
-          "label": "n = 10",
-          "hidden": true,
-          "passed": true,
-          "expected": "Passed",
-          "actual": "Passed",
-          "durationMs": 1
-        }
-      ],
-      "aiFeedback": null,
-      "createdAt": "2026-12-18T10:04:03.788258Z"
-    },
-    {
-      "id": "sub-105",
-      "userId": "u-instructor",
-      "problemId": "p-two-sum",
-      "code": "import java.util.*;\n\npublic class Solution {\n    public static int[] twoSum(int[] nums, int target) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+      "problemId": "p-max-subarray",
+      "code": "import java.util.*;\n\npublic class Solution {\n    public static int maxSubArray(int[] nums) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
       "status": "FAILED",
       "passedCount": 1,
-      "totalCount": 5,
-      "executionMs": 1498,
+      "totalCount": 4,
+      "executionMs": 1378,
       "compilerOutput": "",
       "results": [
         {
           "testId": "tc-1",
-          "label": "Standard pair",
+          "label": "Mixed positive and negative",
           "hidden": false,
           "passed": false,
-          "expected": "[0, 1]",
-          "actual": "[]",
-          "durationMs": 16
+          "expected": "6",
+          "actual": "0",
+          "durationMs": 14
         },
         {
           "testId": "tc-2",
-          "label": "Middle pair",
+          "label": "Single element",
           "hidden": false,
           "passed": false,
-          "expected": "[1, 2]",
-          "actual": "[]",
+          "expected": "5",
+          "actual": "0",
           "durationMs": 1
         },
         {
           "testId": "tc-3",
-          "label": "Duplicate values",
+          "label": "All negative numbers",
           "hidden": true,
           "passed": false,
           "expected": "Hidden",
@@ -603,15 +501,6 @@
         },
         {
           "testId": "tc-4",
-          "label": "Negative numbers",
-          "hidden": true,
-          "passed": false,
-          "expected": "Hidden",
-          "actual": "Output mismatch (hidden case)",
-          "durationMs": 1
-        },
-        {
-          "testId": "tc-5",
           "label": "Empty array edge case",
           "hidden": true,
           "passed": true,
@@ -621,7 +510,7 @@
         }
       ],
       "aiFeedback": null,
-      "createdAt": "2026-12-18T09:58:12.576462900Z"
+      "createdAt": "2026-12-18T10:34:27.899233400Z"
     }
   ],
   "auditLogs": [

@@ -24,6 +24,7 @@ import java.util.concurrent.Executors;
  */
 public class CodeBatServer {
 
+    private final String host;
     private final int port;
     private final Path webRoot;
     private final DataStore store;
@@ -31,7 +32,8 @@ public class CodeBatServer {
     private final AgentOrchestrator orchestrator;
     private HttpServer server;
 
-    public CodeBatServer(int port, Path webRoot, DataStore store, JavaSandboxJudge judge, AgentOrchestrator orchestrator) {
+    public CodeBatServer(String host, int port, Path webRoot, DataStore store, JavaSandboxJudge judge, AgentOrchestrator orchestrator) {
+        this.host = (host == null || host.isBlank()) ? "127.0.0.1" : host.trim();
         this.port = port;
         this.webRoot = webRoot.toAbsolutePath().normalize();
         this.store = store;
@@ -40,11 +42,15 @@ public class CodeBatServer {
     }
 
     public void start() throws IOException {
-        server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        server = HttpServer.create(new InetSocketAddress(host, port), 0);
         server.createContext("/api/", this::handleApi);
         server.createContext("/", this::handleStatic);
         server.setExecutor(Executors.newFixedThreadPool(8));
         server.start();
+    }
+
+    public String getHost() {
+        return host;
     }
 
     public int getPort() {

@@ -1,0 +1,9 @@
+out/
+data/
+output/
+.git/
+*.class
+*.log
+create_codebat_docs.js
+create_codebat_docx.ps1
+create_project_pdfs.js
