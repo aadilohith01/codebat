@@ -67,7 +67,7 @@
 
       <!-- Center: Problem Details + Code Editor + Sandbox Results -->
       <section class="center-column">
-        <div class="panel problem-detail-panel">
+        <div class="panel problem-detail-panel" id="problemDetailPanel">
           <div class="problem-head">
             <div>
               <div class="problem-meta-row">
@@ -77,10 +77,15 @@
               </div>
               <h1 id="probTitle">Select a problem</h1>
             </div>
-            <button id="saveProbBtn" class="ghost-btn" title="Bookmark problem">☆ Save</button>
+            <div class="head-actions">
+              <button id="saveProbBtn" class="ghost-btn" title="Bookmark problem">☆ Save</button>
+              <button id="toggleDescBtn" class="ghost-btn" title="Collapse or expand problem statement">▾ Hide</button>
+            </div>
           </div>
-          <div id="probDescription" class="problem-desc"></div>
-          <div id="probSamples" class="samples-box"></div>
+          <div id="probCollapsibleBody">
+            <div id="probDescription" class="problem-desc"></div>
+            <div id="probSamples" class="samples-box"></div>
+          </div>
         </div>
 
         <div class="panel editor-panel">
@@ -90,9 +95,12 @@
               <span id="draftStatus" class="muted-small">Autosaved</span>
             </div>
             <div class="editor-controls">
+              <button id="toggleProblemsBtn" class="ghost-btn" title="Show or hide Problems sidebar">◀ Problems</button>
+              <button id="toggleChatBtn" class="ghost-btn" title="Show or hide AI Chatbot panel">AI Chat ▶</button>
+              <button id="expandEditorBtn" class="ghost-btn" title="Maximize coding space">⛶ Expand Editor</button>
               <label class="guardrail-toggle" title="Prevents AI agents from giving away the complete final solution">
                 <input type="checkbox" id="guardrailToggle" checked />
-                <span>Assessment Guardrail</span>
+                <span>Guardrail</span>
               </label>
               <button id="resetCodeBtn" class="ghost-btn">Reset Starter</button>
             </div>
@@ -112,7 +120,10 @@
         <div class="panel results-panel" id="resultsPanel">
           <div class="panel-header">
             <h2>Sandbox Test Results &amp; AI Review</h2>
-            <span id="execMeta" class="muted-small">Ready</span>
+            <div class="head-actions">
+              <span id="execMeta" class="muted-small">Ready</span>
+              <button id="toggleResultsBtn" class="ghost-btn" title="Collapse or expand test results">▾ Hide</button>
+            </div>
           </div>
           <div id="resultsBody" class="results-body">
             <p class="empty-hint">Click <strong>Run Sample Tests</strong> or <strong>Submit</strong> to compile and execute your Java code in an isolated JVM sandbox.</p>

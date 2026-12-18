@@ -171,6 +171,7 @@ async function selectProblem(problemId, resetResults = true) {
 
 async function runEvaluation(runHidden) {
   if (!state.selectedProblem) return;
+  setResultsCollapsed(false);
   const code = $('codeEditor').value;
   $('execMeta').textContent = runHidden ? 'Compiling & judging all tests...' : 'Running visible sample tests...';
   $('runSamplesBtn').disabled = true;
@@ -401,7 +402,74 @@ function populateInstructorDraft(d) {
   $('instTests').value = JSON.stringify(d.testCases || [], null, 2);
 }
 
+function setProblemsHidden(hidden) {
+  $('view-workspace').classList.toggle('hide-problems', hidden);
+  $('toggleProblemsBtn').textContent = hidden ? '▶ Problems' : '◀ Problems';
+  $('toggleProblemsBtn').classList.toggle('active-toggle', hidden);
+}
+
+function setChatHidden(hidden) {
+  $('view-workspace').classList.toggle('hide-chat', hidden);
+  $('toggleChatBtn').textContent = hidden ? '◀ AI Chat' : 'AI Chat ▶';
+  $('toggleChatBtn').classList.toggle('active-toggle', hidden);
+}
+
+function setDescCollapsed(collapsed) {
+  $('problemDetailPanel').classList.toggle('collapsed', collapsed);
+  document.querySelector('.center-column').classList.toggle('collapse-desc', collapsed);
+  $('toggleDescBtn').textContent = collapsed ? '▸ Show' : '▾ Hide';
+}
+
+function setResultsCollapsed(collapsed) {
+  $('resultsPanel').classList.toggle('collapsed', collapsed);
+  document.querySelector('.center-column').classList.toggle('collapse-results', collapsed);
+  $('toggleResultsBtn').textContent = collapsed ? '▸ Show' : '▾ Hide';
+}
+
+function syncExpandButton() {
+  const ws = $('view-workspace');
+  const cc = document.querySelector('.center-column');
+  const expanded = ws.classList.contains('hide-problems')
+    && ws.classList.contains('hide-chat')
+    && cc.classList.contains('collapse-desc')
+    && cc.classList.contains('collapse-results');
+  $('expandEditorBtn').textContent = expanded ? '✕ Exit Expand' : '⛶ Expand Editor';
+  $('expandEditorBtn').classList.toggle('active-toggle', expanded);
+}
+
 function bindEvents() {
+  $('toggleProblemsBtn').addEventListener('click', () => {
+    setProblemsHidden(!$('view-workspace').classList.contains('hide-problems'));
+    syncExpandButton();
+  });
+  $('toggleChatBtn').addEventListener('click', () => {
+    setChatHidden(!$('view-workspace').classList.contains('hide-chat'));
+    syncExpandButton();
+  });
+  $('toggleDescBtn').addEventListener('click', () => {
+    setDescCollapsed(!$('problemDetailPanel').classList.contains('collapsed'));
+    syncExpandButton();
+  });
+  $('toggleResultsBtn').addEventListener('click', () => {
+    setResultsCollapsed(!$('resultsPanel').classList.contains('collapsed'));
+    syncExpandButton();
+  });
+  $('expandEditorBtn').addEventListener('click', () => {
+    const ws = $('view-workspace');
+    const cc = document.querySelector('.center-column');
+    const isExpanded = ws.classList.contains('hide-problems')
+      && ws.classList.contains('hide-chat')
+      && cc.classList.contains('collapse-desc')
+      && cc.classList.contains('collapse-results');
+    const target = !isExpanded;
+    setProblemsHidden(target);
+    setChatHidden(target);
+    setDescCollapsed(target);
+    setResultsCollapsed(target);
+    syncExpandButton();
+    $('codeEditor').focus();
+  });
+
   document.querySelectorAll('.nav-tab').forEach(btn => {
     btn.addEventListener('click', async () => {
       document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
