@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeBat — Java AI Agent &amp; Coding Chatbot</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">{CB}</div>
+      <div>
+        <div class="brand-title">CodeBat</div>
+        <div class="brand-sub">Java AI Agents &amp; Coding Practice</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary Views">
+      <button class="nav-tab active" data-view="workspace">Workspace &amp; Chatbot</button>
+      <button class="nav-tab" data-view="analytics">Progress &amp; Mastery</button>
+      <button class="nav-tab" data-view="instructor">Instructor Studio</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="aiConfigBtn" class="pill-btn" title="Configure AI Provider &amp; Inspect Agent Tools">
+        <span class="dot"></span>
+        <span id="aiProviderLabel">LOCAL AI</span>
+      </button>
+      <select id="userSelect" class="user-select" aria-label="Active User"></select>
+      <button id="registerBtn" class="ghost-btn">+ New User</button>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- VIEW 1: WORKSPACE + AI CHATBOT -->
+    <section id="view-workspace" class="view active workspace-grid">
+      <!-- Problem List Sidebar -->
+      <aside class="panel problem-sidebar">
+        <div class="panel-header">
+          <h2>Problems</h2>
+          <span id="problemCountBadge" class="badge">0</span>
+        </div>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Search problems or tags..." />
+          <div class="filter-row">
+            <select id="topicFilter">
+              <option value="ALL">All Topics</option>
+              <option value="Arrays">Arrays</option>
+              <option value="Strings">Strings</option>
+              <option value="HashMap">HashMap</option>
+              <option value="Stack">Stack</option>
+              <option value="Dynamic Programming">Dynamic Programming</option>
+              <option value="Searching">Searching</option>
+              <option value="Fundamentals">Fundamentals</option>
+            </select>
+            <select id="difficultyFilter">
+              <option value="ALL">All Levels</option>
+              <option value="EASY">Easy</option>
+              <option value="MEDIUM">Medium</option>
+              <option value="HARD">Hard</option>
+            </select>
+          </div>
+        </div>
+        <div id="problemList" class="problem-list"></div>
+      </aside>
+
+      <!-- Center: Problem Details + Code Editor + Sandbox Results -->
+      <section class="center-column">
+        <div class="panel problem-detail-panel">
+          <div class="problem-head">
+            <div>
+              <div class="problem-meta-row">
+                <span id="probDifficulty" class="diff-badge EASY">EASY</span>
+                <span id="probTopic" class="tag-pill">Arrays</span>
+                <span id="probStatusPill" class="status-pill">Unsolved</span>
+              </div>
+              <h1 id="probTitle">Select a problem</h1>
+            </div>
+            <button id="saveProbBtn" class="ghost-btn" title="Bookmark problem">☆ Save</button>
+          </div>
+          <div id="probDescription" class="problem-desc"></div>
+          <div id="probSamples" class="samples-box"></div>
+        </div>
+
+        <div class="panel editor-panel">
+          <div class="editor-toolbar">
+            <div class="editor-title">
+              <span>Solution.java</span>
+              <span id="draftStatus" class="muted-small">Autosaved</span>
+            </div>
+            <div class="editor-controls">
+              <label class="guardrail-toggle" title="Prevents AI agents from giving away the complete final solution">
+                <input type="checkbox" id="guardrailToggle" checked />
+                <span>Assessment Guardrail</span>
+              </label>
+              <button id="resetCodeBtn" class="ghost-btn">Reset Starter</button>
+            </div>
+          </div>
+          <div class="code-editor-wrap">
+            <pre id="lineNumbers" class="line-numbers" aria-hidden="true">1</pre>
+            <textarea id="codeEditor" spellcheck="false" aria-label="Java Code Editor"></textarea>
+          </div>
+          <div class="editor-actions">
+            <button id="runSamplesBtn" class="secondary-btn">▶ Run Sample Tests</button>
+            <button id="submitBtn" class="primary-btn">✓ Submit (Visible + Hidden)</button>
+            <button id="aiFeedbackBtn" class="accent-btn" disabled>✦ AI Review Submission</button>
+            <span class="shortcut-hint">Ctrl+Enter to submit</span>
+          </div>
+        </div>
+
+        <div class="panel results-panel" id="resultsPanel">
+          <div class="panel-header">
+            <h2>Sandbox Test Results &amp; AI Review</h2>
+            <span id="execMeta" class="muted-small">Ready</span>
+          </div>
+          <div id="resultsBody" class="results-body">
+            <p class="empty-hint">Click <strong>Run Sample Tests</strong> or <strong>Submit</strong> to compile and execute your Java code in an isolated JVM sandbox.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Pane: Multi-Agent AI Chatbot -->
+      <aside class="panel chat-panel">
+        <div class="chat-header">
+          <div>
+            <h2>AI Agent Chatbot</h2>
+            <div class="muted-small">Multi-Agent ReAct Tutor • Guarded</div>
+          </div>
+          <div class="chat-header-controls">
+            <select id="agentModeSelect" aria-label="AI Agent Mode">
+              <option value="AUTO">Auto Router</option>
+              <option value="TUTOR">Tutor Agent</option>
+              <option value="REVIEWER">Code Reviewer</option>
+              <option value="COACH">Study Coach</option>
+              <option value="INSTRUCTOR">Instructor Author</option>
+            </select>
+            <button id="clearChatBtn" class="ghost-btn" title="Clear conversation">Clear</button>
+          </div>
+        </div>
+
+        <div class="quick-chips">
+          <button class="chip" data-prompt="Give me a Level 1 hint for this problem.">Hint Level 1</button>
+          <button class="chip" data-prompt="Give me a Level 2 approach hint.">Hint Level 2</button>
+          <button class="chip" data-prompt="Run my code and explain any errors or failing tests.">Run &amp; Explain</button>
+          <button class="chip" data-prompt="Review my code's time and space complexity.">Complexity Review</button>
+          <button class="chip" data-prompt="Recommend my next problem.">Next Problem</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <form id="chatForm" class="chat-composer">
+          <textarea id="chatInput" rows="2" placeholder="Ask the Java AI Agent about your code, errors, hints, or Big-O..."></textarea>
+          <button type="submit" id="sendChatBtn" class="primary-btn">Send</button>
+        </form>
+      </aside>
+    </section>
+
+    <!-- VIEW 2: PROGRESS & ANALYTICS -->
+    <section id="view-analytics" class="view container-view">
+      <div class="section-head">
+        <div>
+          <h1>Learner Progress &amp; Mastery</h1>
+          <p class="muted-small">Track solved Java problems, submission accuracy, streaks, and topic mastery.</p>
+        </div>
+        <button id="refreshAnalyticsBtn" class="secondary-btn">Refresh</button>
+      </div>
+      <div id="analyticsContent" class="analytics-grid"></div>
+    </section>
+
+    <!-- VIEW 3: INSTRUCTOR STUDIO -->
+    <section id="view-instructor" class="view container-view">
+      <div class="section-head">
+        <div>
+          <h1>Instructor Studio</h1>
+          <p class="muted-small">Draft problems with InstructorAuthorAgent, manage test cases, and monitor cohort analytics.</p>
+        </div>
+      </div>
+      <div class="instructor-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Problem Authoring (Human-in-the-Loop)</h2>
+            <button id="aiDraftBtn" class="accent-btn">✦ AI Draft Blueprint</button>
+          </div>
+          <form id="instructorForm" class="instructor-form">
+            <div class="form-row">
+              <label>Title <input id="instTitle" required placeholder="e.g. Find Second Largest Element" /></label>
+              <label>Topic <input id="instTopic" value="Arrays" required /></label>
+              <label>Difficulty
+                <select id="instDiff">
+                  <option value="EASY">EASY</option>
+                  <option value="MEDIUM">MEDIUM</option>
+                  <option value="HARD">HARD</option>
+                </select>
+              </label>
+            </div>
+            <label>Method Signature <input id="instSig" placeholder="public static int solve(int[] nums)" required /></label>
+            <label>Description <textarea id="instDesc" rows="3" required></textarea></label>
+            <label>Starter Code <textarea id="instStarter" rows="6" class="mono" required></textarea></label>
+            <label>Test Cases JSON <textarea id="instTests" rows="6" class="mono" required></textarea></label>
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">Approve &amp; Publish Problem</button>
+              <span id="instMsg" class="muted-small"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Cohort Stats &amp; Security Audit Log</h2>
+          </div>
+          <div id="instructorAnalyticsBody"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: AI PROVIDER & TOOLS -->
+  <div id="aiModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>AI Agent Provider &amp; Registered Tools</h2>
+        <button id="closeAiModal" class="ghost-btn">✕</button>
+      </div>
+      <form id="aiConfigForm" class="modal-body">
+        <label>Provider
+          <select id="cfgProvider">
+            <option value="LOCAL">LOCAL (Built-in Offline Java Agent — Zero Keys)</option>
+            <option value="GEMINI">Google Gemini API</option>
+            <option value="OPENAI">OpenAI / OpenAI-Compatible</option>
+            <option value="OLLAMA">Local Ollama (http://localhost:11434/v1)</option>
+          </select>
+        </label>
+        <label>Model Name <input id="cfgModel" placeholder="e.g. gemini-2.5-flash, gpt-4o-mini, llama3.1" /></label>
+        <label>Base URL (optional) <input id="cfgBaseUrl" placeholder="Default provider endpoint" /></label>
+        <label>API Key (optional for Gemini/OpenAI) <input id="cfgApiKey" type="password" placeholder="Leave blank to keep existing or use LOCAL" /></label>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Save AI Config</button>
+          <span id="cfgStatus" class="muted-small"></span>
+        </div>
+      </form>
+      <div class="tools-section">
+        <h3>Registered ReAct Agent Tools</h3>
+        <div id="toolsList" class="tools-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REGISTER USER -->
+  <div id="regModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Create Learner or Instructor Account</h2>
+        <button id="closeRegModal" class="ghost-btn">✕</button>
+      </div>
+      <form id="regForm" class="modal-body">
+        <label>Username <input id="regUsername" required placeholder="e.g. priya_dev" /></label>
+        <label>Display Name <input id="regDisplay" required placeholder="e.g. Priya Sharma" /></label>
+        <label>Role
+          <select id="regRole">
+            <option value="LEARNER">Learner</option>
+            <option value="INSTRUCTOR">Instructor</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Create &amp; Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

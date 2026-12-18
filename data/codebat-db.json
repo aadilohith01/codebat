@@ -1,0 +1,636 @@
+{
+  "idSeq": 124,
+  "users": [
+    {
+      "id": "u-instructor",
+      "username": "prof_maya",
+      "displayName": "Prof. Maya Lin (Instructor)",
+      "role": "INSTRUCTOR",
+      "streakDays": 13,
+      "savedProblemIds": [],
+      "solvedProblemIds": [
+        "p-fizzbuzz",
+        "p-two-sum",
+        "p-climb-stairs"
+      ],
+      "achievements": [
+        "Problem Author",
+        "Mentor",
+        "First Solve",
+        "Java Problem Solver"
+      ]
+    },
+    {
+      "id": "u-learner",
+      "username": "alex",
+      "displayName": "Alex Rivera (Learner)",
+      "role": "LEARNER",
+      "streakDays": 3,
+      "savedProblemIds": [
+        "p-two-sum"
+      ],
+      "solvedProblemIds": [
+        "p-fizzbuzz"
+      ],
+      "achievements": [
+        "First Solve",
+        "3-Day Streak"
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "p-two-sum",
+      "title": "Two Sum Indices",
+      "difficulty": "EASY",
+      "topic": "Arrays",
+      "description": "Given an integer array `nums` and an integer `target`, return the indices of the two numbers such that they add up to `target`.\n\nYou may assume each input has exactly one valid solution, and you may not use the same element twice. Return indices in ascending order, or an empty array if no pair exists.",
+      "starterCode": "import java.util.*;\n\npublic class Solution {\n    public static int[] twoSum(int[] nums, int target) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+      "methodSignature": "public static int[] twoSum(int[] nums, int target)",
+      "hints": [
+        "Think about what complement value `target - nums[i]` you need to find as you scan once.",
+        "A HashMap<Integer, Integer> lets you store value -> index in O(1) average time.",
+        "Loop i from 0..nums.length-1: check if map contains `target - nums[i]`; if so return `{map.get(comp), i}`, otherwise `map.put(nums[i], i)`."
+      ],
+      "tags": [
+        "arrays",
+        "hashmap",
+        "interview-classic"
+      ],
+      "testCases": [
+        {
+          "id": "tc-1",
+          "label": "Standard pair",
+          "javaAssertionExpression": "Solution.twoSum(new int[]{2, 7, 11, 15}, 9)",
+          "expectedOutput": "[0, 1]",
+          "formatter": "INT_ARRAY",
+          "hidden": false
+        },
+        {
+          "id": "tc-2",
+          "label": "Middle pair",
+          "javaAssertionExpression": "Solution.twoSum(new int[]{3, 2, 4}, 6)",
+          "expectedOutput": "[1, 2]",
+          "formatter": "INT_ARRAY",
+          "hidden": false
+        },
+        {
+          "id": "tc-3",
+          "label": "Duplicate values",
+          "javaAssertionExpression": "Solution.twoSum(new int[]{3, 3}, 6)",
+          "expectedOutput": "[0, 1]",
+          "formatter": "INT_ARRAY",
+          "hidden": true
+        },
+        {
+          "id": "tc-4",
+          "label": "Negative numbers",
+          "javaAssertionExpression": "Solution.twoSum(new int[]{-3, 4, 3, 90}, 0)",
+          "expectedOutput": "[0, 2]",
+          "formatter": "INT_ARRAY",
+          "hidden": true
+        },
+        {
+          "id": "tc-5",
+          "label": "Empty array edge case",
+          "javaAssertionExpression": "Solution.twoSum(new int[]{}, 5)",
+          "expectedOutput": "[]",
+          "formatter": "INT_ARRAY",
+          "hidden": true
+        }
+      ],
+      "approved": true,
+      "createdBy": "prof_maya"
+    },
+    {
+      "id": "p-palindrome",
+      "title": "Valid Alphanumeric Palindrome",
+      "difficulty": "EASY",
+      "topic": "Strings",
+      "description": "Given a string `s`, return `true` if it is a palindrome after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, or `false` otherwise.",
+      "starterCode": "import java.util.*;\n\npublic class Solution {\n    public static boolean isPalindrome(String s) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+      "methodSignature": "public static boolean isPalindrome(String s)",
+      "hints": [
+        "Consider comparing characters from both ends inward while skipping punctuation and spaces.",
+        "Use two pointers `left` and `right` with `Character.isLetterOrDigit(c)` and `Character.toLowerCase(c)`.",
+        "Handle null/empty strings cleanly (empty or single-char alphanumeric string is a palindrome), then advance pointers until left >= right."
+      ],
+      "tags": [
+        "strings",
+        "two-pointers"
+      ],
+      "testCases": [
+        {
+          "id": "tc-1",
+          "label": "Sentence with punctuation",
+          "javaAssertionExpression": "Solution.isPalindrome(\"A man, a plan, a canal: Panama\")",
+          "expectedOutput": "true",
+          "formatter": "BOOL",
+          "hidden": false
+        },
+        {
+          "id": "tc-2",
+          "label": "Non-palindrome",
+          "javaAssertionExpression": "Solution.isPalindrome(\"race a car\")",
+          "expectedOutput": "false",
+          "formatter": "BOOL",
+          "hidden": false
+        },
+        {
+          "id": "tc-3",
+          "label": "Spaces only",
+          "javaAssertionExpression": "Solution.isPalindrome(\"   \")",
+          "expectedOutput": "true",
+          "formatter": "BOOL",
+          "hidden": true
+        },
+        {
+          "id": "tc-4",
+          "label": "Digits mixed",
+          "javaAssertionExpression": "Solution.isPalindrome(\"1a2b2a1\")",
+          "expectedOutput": "true",
+          "formatter": "BOOL",
+          "hidden": true
+        }
+      ],
+      "approved": true,
+      "createdBy": "prof_maya"
+    },
+    {
+      "id": "p-max-subarray",
+      "title": "Maximum Subarray Sum",
+      "difficulty": "MEDIUM",
+      "topic": "Arrays",
+      "description": "Given an integer array `nums`, find the contiguous non-empty subarray with the largest sum and return its sum. If the array is null or empty, return `0`.",
+      "starterCode": "import java.util.*;\n\npublic class Solution {\n    public static int maxSubArray(int[] nums) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+      "methodSignature": "public static int maxSubArray(int[] nums)",
+      "hints": [
+        "Ask yourself at each index: should I extend the previous subarray, or start fresh at the current element?",
+        "Kadane's algorithm tracks `currentSum = Math.max(nums[i], currentSum + nums[i])` and `bestSum`.",
+        "Guard against null/empty arrays first (`if (nums == null || nums.length == 0) return 0;`), then initialize both `currentSum` and `bestSum` to `nums[0]`."
+      ],
+      "tags": [
+        "arrays",
+        "kadane",
+        "dynamic-programming"
+      ],
+      "testCases": [
+        {
+          "id": "tc-1",
+          "label": "Mixed positive and negative",
+          "javaAssertionExpression": "Solution.maxSubArray(new int[]{-2,1,-3,4,-1,2,1,-5,4})",
+          "expectedOutput": "6",
+          "formatter": "SCALAR",
+          "hidden": false
+        },
+        {
+          "id": "tc-2",
+          "label": "Single element",
+          "javaAssertionExpression": "Solution.maxSubArray(new int[]{5})",
+          "expectedOutput": "5",
+          "formatter": "SCALAR",
+          "hidden": false
+        },
+        {
+          "id": "tc-3",
+          "label": "All negative numbers",
+          "javaAssertionExpression": "Solution.maxSubArray(new int[]{-8, -3, -6, -2, -5})",
+          "expectedOutput": "-2",
+          "formatter": "SCALAR",
+          "hidden": true
+        },
+        {
+          "id": "tc-4",
+          "label": "Empty array edge case",
+          "javaAssertionExpression": "Solution.maxSubArray(new int[]{})",
+          "expectedOutput": "0",
+          "formatter": "SCALAR",
+          "hidden": true
+        }
+      ],
+      "approved": true,
+      "createdBy": "prof_maya"
+    },
+    {
+      "id": "p-valid-parens",
+      "title": "Balanced Brackets Validator",
+      "difficulty": "MEDIUM",
+      "topic": "Stack",
+      "description": "Given a string `s` containing just the characters `'('`, `')'`, `'{'`, `'}'`, `'['` and `']'`, determine if the input string is valid.\n\nOpen brackets must be closed by the same type of brackets in the correct order.",
+      "starterCode": "import java.util.*;\n\npublic class Solution {\n    public static boolean isValid(String s) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+      "methodSignature": "public static boolean isValid(String s)",
+      "hints": [
+        "The most recently opened bracket must be the first one closed (LIFO order).",
+        "Use `ArrayDeque<Character>` as a stack: push expected closing brackets when seeing an opener.",
+        "When seeing a closer, return false if stack is empty or `stack.pop() != c`. At the end, return `stack.isEmpty()`."
+      ],
+      "tags": [
+        "stack",
+        "strings"
+      ],
+      "testCases": [
+        {
+          "id": "tc-1",
+          "label": "Nested valid brackets",
+          "javaAssertionExpression": "Solution.isValid(\"({[]})\")",
+          "expectedOutput": "true",
+          "formatter": "BOOL",
+          "hidden": false
+        },
+        {
+          "id": "tc-2",
+          "label": "Mismatched brackets",
+          "javaAssertionExpression": "Solution.isValid(\"(]\")",
+          "expectedOutput": "false",
+          "formatter": "BOOL",
+          "hidden": false
+        },
+        {
+          "id": "tc-3",
+          "label": "Unclosed opener",
+          "javaAssertionExpression": "Solution.isValid(\"(((\")",
+          "expectedOutput": "false",
+          "formatter": "BOOL",
+          "hidden": true
+        },
+        {
+          "id": "tc-4",
+          "label": "Empty string",
+          "javaAssertionExpression": "Solution.isValid(\"\")",
+          "expectedOutput": "true",
+          "formatter": "BOOL",
+          "hidden": true
+        }
+      ],
+      "approved": true,
+      "createdBy": "prof_maya"
+    },
+    {
+      "id": "p-fizzbuzz",
+      "title": "FizzBuzz List Generator",
+      "difficulty": "EASY",
+      "topic": "Fundamentals",
+      "description": "Given an integer `n`, return a `List<String>` of length `n` (1-indexed) where multiples of 3 are `\"Fizz\"`, multiples of 5 are `\"Buzz\"`, multiples of both 3 and 5 are `\"FizzBuzz\"`, and all other numbers are their string representation.",
+      "starterCode": "import java.util.*;\n\npublic class Solution {\n    public static List<String> fizzBuzz(int n) {\n        List<String> res = new ArrayList<>();\n        for (int i = 1; i <= n; i++) {\n            if (i % 15 == 0) res.add(\"FizzBuzz\");\n            else if (i % 3 == 0) res.add(\"Fizz\");\n            else if (i % 5 == 0) res.add(\"Buzz\");\n            else res.add(String.valueOf(i));\n        }\n        return res;\n    }\n}\n",
+      "methodSignature": "public static List<String> fizzBuzz(int n)",
+      "hints": [
+        "Check divisibility by 15 (both 3 and 5) before checking 3 or 5 individually.",
+        "Build an `ArrayList<String>` iterating from `1` to `n` inclusive.",
+        "For `n <= 0`, return an empty list."
+      ],
+      "tags": [
+        "loops",
+        "conditionals",
+        "starter"
+      ],
+      "testCases": [
+        {
+          "id": "tc-1",
+          "label": "n = 5",
+          "javaAssertionExpression": "Solution.fizzBuzz(5)",
+          "expectedOutput": "[1, 2, Fizz, 4, Buzz]",
+          "formatter": "STRING_LIST",
+          "hidden": false
+        },
+        {
+          "id": "tc-2",
+          "label": "n = 15 tail",
+          "javaAssertionExpression": "Solution.fizzBuzz(15).get(14)",
+          "expectedOutput": "FizzBuzz",
+          "formatter": "SCALAR",
+          "hidden": false
+        },
+        {
+          "id": "tc-3",
+          "label": "n = 0 edge case",
+          "javaAssertionExpression": "Solution.fizzBuzz(0)",
+          "expectedOutput": "[]",
+          "formatter": "STRING_LIST",
+          "hidden": true
+        }
+      ],
+      "approved": true,
+      "createdBy": "prof_maya"
+    },
+    {
+      "id": "p-climb-stairs",
+      "title": "Climbing Stairs Ways",
+      "difficulty": "MEDIUM",
+      "topic": "Dynamic Programming",
+      "description": "You are climbing a staircase that takes `n` steps to reach the top. Each time you can climb either 1 or 2 steps. Return the number of distinct ways you can climb to the top (return 0 if `n <= 0`).",
+      "starterCode": "import java.util.*;\n\npublic class Solution {\n    public static int climbStairs(int n) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+      "methodSignature": "public static int climbStairs(int n)",
+      "hints": [
+        "To reach step `i`, you must have come from step `i - 1` or step `i - 2`.",
+        "Notice `ways(n) = ways(n - 1) + ways(n - 2)` — a Fibonacci-style recurrence!",
+        "Use two variables `prev2 = 1`, `prev1 = 2` in an iterative loop from 3 to `n` for O(1) space."
+      ],
+      "tags": [
+        "dynamic-programming",
+        "fibonacci"
+      ],
+      "testCases": [
+        {
+          "id": "tc-1",
+          "label": "n = 3",
+          "javaAssertionExpression": "Solution.climbStairs(3)",
+          "expectedOutput": "3",
+          "formatter": "SCALAR",
+          "hidden": false
+        },
+        {
+          "id": "tc-2",
+          "label": "n = 5",
+          "javaAssertionExpression": "Solution.climbStairs(5)",
+          "expectedOutput": "8",
+          "formatter": "SCALAR",
+          "hidden": false
+        },
+        {
+          "id": "tc-3",
+          "label": "n = 1",
+          "javaAssertionExpression": "Solution.climbStairs(1)",
+          "expectedOutput": "1",
+          "formatter": "SCALAR",
+          "hidden": true
+        },
+        {
+          "id": "tc-4",
+          "label": "n = 10",
+          "javaAssertionExpression": "Solution.climbStairs(10)",
+          "expectedOutput": "89",
+          "formatter": "SCALAR",
+          "hidden": true
+        }
+      ],
+      "approved": true,
+      "createdBy": "prof_maya"
+    },
+    {
+      "id": "p-binary-search",
+      "title": "Binary Search Target",
+      "difficulty": "EASY",
+      "topic": "Searching",
+      "description": "Given a sorted ascending integer array `nums` and an integer `target`, return the index of `target` if found, or `-1` if not present. Aim for O(log n) runtime.",
+      "starterCode": "import java.util.*;\n\npublic class Solution {\n    public static int search(int[] nums, int target) {\n        // Write your solution here\n        return -1;\n    }\n}\n",
+      "methodSignature": "public static int search(int[] nums, int target)",
+      "hints": [
+        "Compare the middle element to `target` to cut the remaining search range in half.",
+        "Use `int mid = left + (right - left) / 2;` to avoid integer overflow.",
+        "Loop `while (left <= right)` and adjust `left = mid + 1` or `right = mid - 1`."
+      ],
+      "tags": [
+        "binary-search",
+        "arrays"
+      ],
+      "testCases": [
+        {
+          "id": "tc-1",
+          "label": "Target found",
+          "javaAssertionExpression": "Solution.search(new int[]{-1,0,3,5,9,12}, 9)",
+          "expectedOutput": "4",
+          "formatter": "SCALAR",
+          "hidden": false
+        },
+        {
+          "id": "tc-2",
+          "label": "Target missing",
+          "javaAssertionExpression": "Solution.search(new int[]{-1,0,3,5,9,12}, 2)",
+          "expectedOutput": "-1",
+          "formatter": "SCALAR",
+          "hidden": false
+        },
+        {
+          "id": "tc-3",
+          "label": "Empty array",
+          "javaAssertionExpression": "Solution.search(new int[]{}, 5)",
+          "expectedOutput": "-1",
+          "formatter": "SCALAR",
+          "hidden": true
+        }
+      ],
+      "approved": true,
+      "createdBy": "prof_maya"
+    },
+    {
+      "id": "p-group-anagrams",
+      "title": "Count Unique Anagram Groups",
+      "difficulty": "HARD",
+      "topic": "HashMap",
+      "description": "Given an array of lowercase strings `words`, group anagrams together and return the **number of distinct anagram groups**. Handle null or empty arrays by returning `0`.",
+      "starterCode": "import java.util.*;\n\npublic class Solution {\n    public static int countAnagramGroups(String[] words) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+      "methodSignature": "public static int countAnagramGroups(String[] words)",
+      "hints": [
+        "Two strings are anagrams if and only if they share the exact same canonical representation.",
+        "Sort each word's `char[]` to build a canonical key and insert it into a `Set<String>`.",
+        "Return `set.size()` after guarding against `words == null || words.length == 0`."
+      ],
+      "tags": [
+        "hashmap",
+        "strings",
+        "sorting"
+      ],
+      "testCases": [
+        {
+          "id": "tc-1",
+          "label": "Mixed words",
+          "javaAssertionExpression": "Solution.countAnagramGroups(new String[]{\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"})",
+          "expectedOutput": "3",
+          "formatter": "SCALAR",
+          "hidden": false
+        },
+        {
+          "id": "tc-2",
+          "label": "All identical",
+          "javaAssertionExpression": "Solution.countAnagramGroups(new String[]{\"abc\",\"cab\",\"bca\"})",
+          "expectedOutput": "1",
+          "formatter": "SCALAR",
+          "hidden": false
+        },
+        {
+          "id": "tc-3",
+          "label": "Empty array",
+          "javaAssertionExpression": "Solution.countAnagramGroups(new String[]{})",
+          "expectedOutput": "0",
+          "formatter": "SCALAR",
+          "hidden": true
+        }
+      ],
+      "approved": true,
+      "createdBy": "prof_maya"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "sub-114",
+      "userId": "u-instructor",
+      "problemId": "p-climb-stairs",
+      "code": "import java.util.*;\n\npublic class Solution {\n    public static int climbStairs(int n) {\n        if (n <= 0) return 0;\n        if (n == 1) return 1;\n        if (n == 2) return 2;\n\n        int previous = 1;\n        int current = 2;\n\n        for (int i = 3; i <= n; i++) {\n            int next = previous + current;\n            previous = current;\n            current = next;\n        }\n\n        return current;\n    }\n}\n",
+      "status": "PASSED",
+      "passedCount": 4,
+      "totalCount": 4,
+      "executionMs": 1240,
+      "compilerOutput": "",
+      "results": [
+        {
+          "testId": "tc-1",
+          "label": "n = 3",
+          "hidden": false,
+          "passed": true,
+          "expected": "3",
+          "actual": "3",
+          "durationMs": 2
+        },
+        {
+          "testId": "tc-2",
+          "label": "n = 5",
+          "hidden": false,
+          "passed": true,
+          "expected": "8",
+          "actual": "8",
+          "durationMs": 1
+        },
+        {
+          "testId": "tc-3",
+          "label": "n = 1",
+          "hidden": true,
+          "passed": true,
+          "expected": "Passed",
+          "actual": "Passed",
+          "durationMs": 1
+        },
+        {
+          "testId": "tc-4",
+          "label": "n = 10",
+          "hidden": true,
+          "passed": true,
+          "expected": "Passed",
+          "actual": "Passed",
+          "durationMs": 1
+        }
+      ],
+      "aiFeedback": null,
+      "createdAt": "2026-12-18T10:04:18.399610700Z"
+    },
+    {
+      "id": "sub-113",
+      "userId": "u-instructor",
+      "problemId": "p-climb-stairs",
+      "code": "import java.util.*;\n\npublic class Solution {\n    public static int climbStairs(int n) {\n        if (n <= 0) return 0;\n        if (n == 1) return 1;\n        if (n == 2) return 2;\n\n        int previous = 1;\n        int current = 2;\n\n        for (int i = 3; i <= n; i++) {\n            int next = previous + current;\n            previous = current;\n            current = next;\n        }\n\n        return current;\n    }\n}\n",
+      "status": "PASSED",
+      "passedCount": 4,
+      "totalCount": 4,
+      "executionMs": 1388,
+      "compilerOutput": "",
+      "results": [
+        {
+          "testId": "tc-1",
+          "label": "n = 3",
+          "hidden": false,
+          "passed": true,
+          "expected": "3",
+          "actual": "3",
+          "durationMs": 3
+        },
+        {
+          "testId": "tc-2",
+          "label": "n = 5",
+          "hidden": false,
+          "passed": true,
+          "expected": "8",
+          "actual": "8",
+          "durationMs": 1
+        },
+        {
+          "testId": "tc-3",
+          "label": "n = 1",
+          "hidden": true,
+          "passed": true,
+          "expected": "Passed",
+          "actual": "Passed",
+          "durationMs": 1
+        },
+        {
+          "testId": "tc-4",
+          "label": "n = 10",
+          "hidden": true,
+          "passed": true,
+          "expected": "Passed",
+          "actual": "Passed",
+          "durationMs": 1
+        }
+      ],
+      "aiFeedback": null,
+      "createdAt": "2026-12-18T10:04:03.788258Z"
+    },
+    {
+      "id": "sub-105",
+      "userId": "u-instructor",
+      "problemId": "p-two-sum",
+      "code": "import java.util.*;\n\npublic class Solution {\n    public static int[] twoSum(int[] nums, int target) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+      "status": "FAILED",
+      "passedCount": 1,
+      "totalCount": 5,
+      "executionMs": 1498,
+      "compilerOutput": "",
+      "results": [
+        {
+          "testId": "tc-1",
+          "label": "Standard pair",
+          "hidden": false,
+          "passed": false,
+          "expected": "[0, 1]",
+          "actual": "[]",
+          "durationMs": 16
+        },
+        {
+          "testId": "tc-2",
+          "label": "Middle pair",
+          "hidden": false,
+          "passed": false,
+          "expected": "[1, 2]",
+          "actual": "[]",
+          "durationMs": 1
+        },
+        {
+          "testId": "tc-3",
+          "label": "Duplicate values",
+          "hidden": true,
+          "passed": false,
+          "expected": "Hidden",
+          "actual": "Output mismatch (hidden case)",
+          "durationMs": 1
+        },
+        {
+          "testId": "tc-4",
+          "label": "Negative numbers",
+          "hidden": true,
+          "passed": false,
+          "expected": "Hidden",
+          "actual": "Output mismatch (hidden case)",
+          "durationMs": 1
+        },
+        {
+          "testId": "tc-5",
+          "label": "Empty array edge case",
+          "hidden": true,
+          "passed": true,
+          "expected": "Passed",
+          "actual": "Passed",
+          "durationMs": 1
+        }
+      ],
+      "aiFeedback": null,
+      "createdAt": "2026-12-18T09:58:12.576462900Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-101",
+      "actor": "system",
+      "action": "PLATFORM_INITIALIZED",
+      "target": "Seeded 8 Java problems and demo accounts",
+      "timestamp": "2026-12-18T09:40:33.533046600Z"
+    }
+  ]
+}
